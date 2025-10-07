@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ch4rhwehj5c32"]
+
+[ext_resource type="Script" uid="uid://dg6yypfgb5smw" path="res://component/rigid_body_component.gd" id="1_hbsij"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hbsij"]
+bounce = 10.0
+
+[node name="RigidBodyComponent" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_hbsij")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 10
+linear_damp = 0.1
+constant_torque = 15000.0
+script = ExtResource("1_hbsij")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

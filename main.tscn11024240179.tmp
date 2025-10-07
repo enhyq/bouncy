@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://b7ti5trn2ls6u"]
+
+[ext_resource type="PackedScene" uid="uid://bkw5smqqnsl81" path="res://hams.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://vveeimwtejdk" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bjr5ioagcwae6" path="res://cat.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://1x4kx6kn6l0h" path="res://area_2d.gd" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bbj2vipl6l1xq" path="res://icon.svg" id="3_h2yge"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(298.5, 225.5)
+
+[node name="Main" type="Node"]
+script = ExtResource("1_lquwl")
+
+[node name="Hams" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(629, 167)
+
+[node name="Hams2" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(404, 306)
+max_contacts_reported = 10
+
+[node name="ArenaWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D_L" type="CollisionShape2D" parent="ArenaWall"]
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="CollisionShape2D_R" type="CollisionShape2D" parent="ArenaWall"]
+position = Vector2(1151, 0)
+rotation = 4.71239
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="CollisionShape2D_T" type="CollisionShape2D" parent="ArenaWall"]
+rotation = 3.14159
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="CollisionShape2D_B" type="CollisionShape2D" parent="ArenaWall"]
+position = Vector2(0, 649)
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="Cat" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(392, 151)
+
+[node name="Cat2" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(173, 192)
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+script = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(996, 522)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+position = Vector2(995.5, 521)
+scale = Vector2(2.30469, 1.76563)
+texture = ExtResource("3_h2yge")
+
+[connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
